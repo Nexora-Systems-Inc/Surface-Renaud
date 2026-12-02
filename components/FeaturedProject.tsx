@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import ImageLightbox, { type LightboxImage } from "@/components/ImageLightbox";
+import { usePathname } from "next/navigation";
 
 const projectImages: LightboxImage[] = [
   {
@@ -78,6 +79,7 @@ function ClickableImage({
 }
 
 export default function FeaturedProject() {
+  const fr = usePathname().startsWith("/fr");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
@@ -88,13 +90,13 @@ export default function FeaturedProject() {
           <div className="flex items-center gap-4 mb-5">
             <div className="h-px w-10 bg-[#B8975A]" />
             <span className="font-sans-body text-[#B8975A] text-[11px] tracking-[0.4em] uppercase">
-              Featured Project
+              {fr ? 'Projet en vedette' : 'Featured Project'}
             </span>
           </div>
           <h2 className="font-display text-[#2C2B29] text-4xl md:text-5xl font-light leading-tight max-w-2xl">
-            Exceptional Work,
+            {fr ? 'Un travail exceptionnel,' : 'Exceptional Work,'}
             <br />
-            <em className="italic text-[#7A7774] font-light">Crafted to Last</em>
+            <em className="italic text-[#7A7774] font-light">{fr ? 'conçu pour durer' : 'Crafted to Last'}</em>
           </h2>
         </div>
 
@@ -117,13 +119,13 @@ export default function FeaturedProject() {
 
           <div className="lg:col-span-5 flex flex-col justify-center lg:pt-8">
             <h3 className="font-display text-[#2C2B29] text-3xl md:text-4xl font-light leading-tight mb-6">
-              Luxury Marble-Look Bathroom Retreat
+              {fr ? 'Salle de bain luxueuse au fini marbre' : 'Luxury Marble-Look Bathroom Retreat'}
             </h3>
             <p className="font-sans-body text-[#7A7774] text-sm leading-relaxed font-light mb-8">
-              A modern custom bathroom featuring large-format marble-look porcelain tile, a curbless walk-in shower, integrated bench seating, recessed shelving, dual rainfall shower heads, and premium black fixtures. Designed to create a timeless, luxurious space with exceptional craftsmanship and attention to detail.
+              {fr ? 'Une salle de bain contemporaine avec de grands carreaux de porcelaine imitation marbre, une douche sans seuil, une banquette intégrée, des niches encastrées, deux pommes de douche à effet pluie et une robinetterie noire haut de gamme. Un espace élégant réalisé avec précision et souci du détail.' : 'A modern custom bathroom featuring large-format marble-look porcelain tile, a curbless walk-in shower, integrated bench seating, recessed shelving, dual rainfall shower heads, and premium black fixtures. Designed to create a timeless, luxurious space with exceptional craftsmanship and attention to detail.'}
             </p>
             <p className="font-display text-[#B8975A] text-lg italic font-light mb-12">
-              &ldquo;Craftsmanship designed to last for decades.&rdquo;
+              &ldquo;{fr ? 'Un savoir-faire conçu pour durer des décennies.' : 'Craftsmanship designed to last for decades.'}&rdquo;
             </p>
 
             {/* Secondary gallery */}
@@ -147,10 +149,10 @@ export default function FeaturedProject() {
         {/* CTA */}
         <div className="mt-20 flex justify-center">
           <Link
-            href="/gallery"
+            href={fr ? "/fr/gallery" : "/en/gallery"}
             className="inline-flex items-center gap-3 border border-[#2C2B29]/20 hover:border-[#B8975A] text-[#2C2B29] hover:text-[#B8975A] px-10 py-4 rounded-nx-sm font-sans-body text-xs tracking-[0.25em] uppercase transition-all duration-300 group"
           >
-            View Full Gallery
+            {fr ? 'Voir toute la galerie' : 'View Full Gallery'}
             <ArrowRight
               size={14}
               className="group-hover:translate-x-1 transition-transform duration-300"

@@ -3,8 +3,10 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { ArrowDown } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 export default function Hero() {
+  const fr = usePathname().startsWith("/fr");
   const parallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -48,13 +50,13 @@ export default function Hero() {
 
           {/* Headline */}
           <h1 className="font-display text-white text-5xl md:text-6xl lg:text-7xl font-light leading-[1.08] mb-6">
-            Crafting Timeless
+            {fr ? 'Des réalisations en céramique' : 'Crafting Timeless'}
             <br />
-            <em className="italic text-[#B8975A]">Tile Installations</em>
+            <em className="italic text-[#B8975A]">{fr ? 'qui traversent le temps' : 'Tile Installations'}</em>
           </h1>
 
           <p className="font-sans-body text-white/65 text-base md:text-lg leading-relaxed max-w-xl mb-10 font-light tracking-wide">
-            Specialists in custom showers, heated floors, and architectural coatings — built to last, finished to impress.
+            {fr ? 'Spécialistes des douches sur mesure, des planchers chauffants et des revêtements architecturaux — des réalisations durables et soignées.' : 'Specialists in custom showers, heated floors, and architectural coatings — built to last, finished to impress.'}
           </p>
 
           {/* CTAs */}
@@ -63,13 +65,13 @@ export default function Hero() {
               href="tel:450-612-2539"
               className="inline-flex items-center gap-3 bg-[#B8975A] hover:bg-[#9A7D48] text-white px-8 py-4 rounded-nx-sm font-sans-body text-xs tracking-[0.25em] uppercase transition-all duration-300 hover:shadow-lg hover:shadow-[#B8975A]/25"
             >
-              Call Now
+              {fr ? 'Appelez-nous' : 'Call Now'}
             </a>
             <Link
-              href="/services"
+              href={fr ? "/fr/services" : "/en/services"}
               className="inline-flex items-center gap-3 border border-white/40 hover:border-[#B8975A] text-white hover:text-[#B8975A] px-8 py-4 rounded-nx-sm font-sans-body text-xs tracking-[0.25em] uppercase transition-all duration-300"
             >
-              Our Services
+              {fr ? 'Nos services' : 'Our Services'}
             </Link>
           </div>
         </div>
@@ -84,10 +86,10 @@ export default function Hero() {
       <div className="absolute bottom-0 left-0 right-0 bg-[#2C2B29]/90 backdrop-blur-sm border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 py-4 grid grid-cols-2 md:grid-cols-4 divide-x divide-white/10">
           {[
-            { label: "Extensive Expertise" },
-            { label: "Skilled Craftsmen" },
-            { label: "Exquisite Finish" },
-            { label: "Eco-friendly Approach" },
+            { label: fr ? "Expertise reconnue" : "Extensive Expertise" },
+            { label: fr ? "Artisans qualifiés" : "Skilled Craftsmen" },
+            { label: fr ? "Finition soignée" : "Exquisite Finish" },
+            { label: fr ? "Approche écoresponsable" : "Eco-friendly Approach" },
           ].map((item) => (
             <div key={item.label} className="px-5 py-2 first:pl-0 last:pr-0">
               <div className="font-sans-body text-white/70 text-xs tracking-[0.2em] uppercase">{item.label}</div>

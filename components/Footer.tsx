@@ -1,6 +1,9 @@
+"use client";
+import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 export default function Footer() {
+  const fr = usePathname().startsWith("/fr");
   return (
     <footer className="bg-[#1E1D1B] border-t border-white/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-10 py-14">
@@ -21,7 +24,7 @@ export default function Footer() {
               </div>
             </div>
             <p className="font-sans-body text-white/35 text-xs leading-relaxed font-light max-w-xs">
-              Specialists in tile installation, custom showers, heated floors, and architectural coatings. Brownsburg-Chatham, Quebec.
+              {fr ? 'Spécialistes de la pose de céramique, des douches sur mesure, des planchers chauffants et des revêtements architecturaux. Brownsburg-Chatham, Québec.' : 'Specialists in tile installation, custom showers, heated floors, and architectural coatings. Brownsburg-Chatham, Quebec.'}
             </p>
           </div>
 
@@ -30,10 +33,10 @@ export default function Footer() {
             <div className="font-sans-body text-white/30 text-[10px] tracking-[0.3em] uppercase mb-5">Navigation</div>
             <nav className="space-y-3">
               {[
-                { label: "Home", href: "/" },
-                { label: "Services", href: "/services" },
-                { label: "Gallery", href: "/gallery" },
-                { label: "Contact", href: "/#contact" },
+                { label: fr ? "Accueil" : "Home", href: fr ? "/fr" : "/en" },
+                { label: "Services", href: fr ? "/fr/services" : "/en/services" },
+                { label: fr ? "Galerie" : "Gallery", href: fr ? "/fr/gallery" : "/en/gallery" },
+                { label: "Contact", href: fr ? "/fr#contact" : "/en#contact" },
               ].map((item) => (
                 <Link
                   key={item.href}
@@ -74,7 +77,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="font-sans-body text-white/20 text-[11px] tracking-wider">
-            © 2025 Surface Renaud Inc. All rights reserved.
+            © 2025 Surface Renaud Inc. {fr ? 'Tous droits réservés.' : 'All rights reserved.'}
           </p>
           <div className="flex items-center gap-6">
             <a
