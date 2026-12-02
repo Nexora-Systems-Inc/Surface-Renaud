@@ -3,8 +3,11 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Phone, Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Navbar() {
+  const locale = usePathname().startsWith("/fr") ? "fr" : "en";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -24,7 +27,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-3 group">
+        <Link href={`/${locale}` } className="flex items-center gap-3 group">
           <div className="w-8 h-8 border border-[#B8975A] flex items-center justify-center">
             <span className="text-[#B8975A] font-display text-sm font-semibold tracking-widest">SR</span>
           </div>
@@ -41,10 +44,10 @@ export default function Navbar() {
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-10">
           {[
-            { label: "Home", href: "/" },
-            { label: "Services", href: "/services" },
-            { label: "Gallery", href: "/gallery" },
-            { label: "Contact", href: "/#contact" },
+            { label: locale === "fr" ? "Accueil" : "Home", href: `/${locale}` },
+            { label: "Services", href: `/${locale}/services` },
+            { label: locale === "fr" ? "Galerie" : "Gallery", href: `/${locale}/gallery` },
+            { label: "Contact", href: `/${locale}#contact` },
           ].map((item) => (
             <Link
               key={item.href}
@@ -56,6 +59,7 @@ export default function Navbar() {
           ))}
         </nav>
 
+        <LanguageSwitcher />
         {/* CTA */}
         <a
           href="tel:450-612-2539"
@@ -79,10 +83,10 @@ export default function Navbar() {
       {menuOpen && (
         <div className="md:hidden bg-[#2C2B29] border-t border-white/10 px-6 py-6 space-y-5">
           {[
-            { label: "Home", href: "/" },
-            { label: "Services", href: "/services" },
-            { label: "Gallery", href: "/gallery" },
-            { label: "Contact", href: "/#contact" },
+            { label: locale === "fr" ? "Accueil" : "Home", href: `/${locale}` },
+            { label: "Services", href: `/${locale}/services` },
+            { label: locale === "fr" ? "Galerie" : "Gallery", href: `/${locale}/gallery` },
+            { label: "Contact", href: `/${locale}#contact` },
           ].map((item) => (
             <Link
               key={item.href}
