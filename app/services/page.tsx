@@ -68,7 +68,9 @@ const services = [
   },
 ];
 
-export default function ServicesPage() {
+export default function ServicesPage({locale = "en"}:{locale?:"en"|"fr"}) {
+  const fr = locale === "fr";
+  const localizedServices = services.map((service, i) => fr ? ({...service, title: ["Douches sur mesure","Planchers chauffants","Revêtements architecturaux"][i], description: ["Transformez votre salle de bain avec une douche sur mesure, adaptée à vos dimensions, à votre style et à votre aménagement. De la douche à l’italienne à l’espace inspiré d’un spa, chaque détail est soigneusement conçu pour allier beauté, confort et durabilité.","Découvrez le confort de nos planchers chauffants. Nous combinons fonctionnalité et esthétique pour apporter une chaleur agréable et uniforme à votre espace de vie.","Découvrez nos revêtements architecturaux. Notre savoir-faire et notre souci du détail permettent de créer des finitions remarquables qui rehaussent l’apparence et protègent les surfaces intérieures et extérieures."][i]}) : service);
   return (
     <>
       <Navbar />
@@ -89,28 +91,28 @@ export default function ServicesPage() {
         />
         <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
           <Link
-            href="/"
+            href={fr ? "/fr" : "/en"}
             className="inline-flex items-center gap-2 font-sans-body text-white/40 hover:text-[#B8975A] text-xs tracking-widest uppercase mb-10 transition-colors duration-300"
           >
-            <ArrowLeft size={13} /> Back to Home
+            <ArrowLeft size={13} /> {fr ? 'Retour à l’accueil' : 'Back to Home'}
           </Link>
           <div className="flex items-center gap-4 mb-5">
             <div className="h-px w-10 bg-[#B8975A]" />
             <span className="font-sans-body text-[#B8975A] text-[11px] tracking-[0.4em] uppercase">
-              What We Offer
+              {fr ? 'Notre offre' : 'What We Offer'}
             </span>
           </div>
           <h1 className="font-display text-white text-5xl md:text-6xl font-light leading-tight">
-            Our Specialized
+            {fr ? 'Nos services' : 'Our Specialized'}
             <br />
-            <em className="italic text-[#B8975A]">Services</em>
+            <em className="italic text-[#B8975A]">{fr ? 'spécialisés' : 'Services'}</em>
           </h1>
         </div>
       </div>
 
       {/* Service sections */}
       <main>
-        {services.map((service, i) => (
+        {localizedServices.map((service, i) => (
           <section
             key={service.id}
             id={service.id}
