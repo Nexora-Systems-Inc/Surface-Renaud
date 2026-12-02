@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import DocumentLocale from "@/components/DocumentLocale";
 
 export const metadata: Metadata = {
   title: "Surface Renaud Inc | Premium Tile Installation & Architectural Surfaces",
@@ -21,7 +22,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body><DocumentLocale />{children}</body>
     </html>
   );
 }
